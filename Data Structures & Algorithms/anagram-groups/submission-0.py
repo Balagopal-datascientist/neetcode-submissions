@@ -1,13 +1,15 @@
 class Solution:
     def groupAnagrams(self, strs: List[str]) -> List[List[str]]:
-        final_array=[]
-        res = defaultdict(list)
+        # Here is a correct implementation to be tested:
+        anagram_map = {}
         for i in strs:
-            sorteds="".join(sorted(i))
-            res[sorteds].append(i)
-        return list(res.values())
-            
+            key="".join(sorted(i))
+            if key in anagram_map.keys():
+                anagram_map[key].append(i)
+            else:
+                anagram_map[key]=[i]
+
+        return list(anagram_map.values())
 
 
-        
         

@@ -1,15 +1,14 @@
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
-        if len(s) != len(t):
+        if s == t :
+            return True
+        elif len(s)!= len(t):
             return False
-        dict_1={}
-        dict_2={}
-        for i in range(len(s)):
-            dict_1[s[i]] = dict_1.get(s[i],0)+1
-            dict_2[t[i]] = dict_2.get(t[i],0)+1
-        return dict_1==dict_2
-            
+        else:
+            cmd_1,cmd_2={},{}
+            for i in range(len(s)):
+                cmd_1[s[i]]=1+cmd_1.get(s[i],0)
+                cmd_2[t[i]]=1+cmd_2.get(t[i],0)
+            return cmd_1==cmd_2
 
-            
-
-        
+             

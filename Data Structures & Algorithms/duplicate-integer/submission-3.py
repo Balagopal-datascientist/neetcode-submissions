@@ -1,10 +1,10 @@
 class Solution:
     def hasDuplicate(self, nums: List[int]) -> bool:
-        check =set()
+        my_list=[]
         for i in nums:
-            if i in check:
+            if i in my_list:
                 return True
-            check.add(i)
+            my_list.append(i)
         return False
 
         
